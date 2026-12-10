@@ -1,12 +1,8 @@
 # robinhood-volume-alerts
 
-[![npm version](https://img.shields.io/npm/v/robinhood-volume-alerts.svg)](https://www.npmjs.com/package/robinhood-volume-alerts)
-[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![node >= 20](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](package.json)
-[![live bot](https://img.shields.io/badge/live-%40hoodcryptochainbot-229ED9.svg)](https://t.me/hoodcryptochainbot)
-[![public feed](https://img.shields.io/badge/feed-%40hoodchains-229ED9.svg)](https://t.me/hoodchains)
+[![npm version](https://img.shields.io/npm/v/robinhood-volume-alerts.svg)](https://www.npmjs.com/package/robinhood-volume-alerts) [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Real-time trading alerts for **Robinhood Chain** (chain id 4663), delivered to Telegram. The bot watches every DEX trade on the chain, learns each token's normal per-minute volume, and messages you the moment something breaks pattern: a volume spike, a whale print, a price run, liquidity leaving a pool, a launch, a graduation, or a wallet on your watchlist trading. Then it follows every call it made and tells you how it turned out.
+robinhood-volume-alerts is a Node.js Telegram bot for **Robinhood Chain** (chain id 4663) that alerts when a token trades a multiple of its own normal volume. It is a read-only monitor: it never holds a wallet key and never signs a transaction. The bot watches every DEX trade on the chain, learns each token's normal per-minute volume, and messages you the moment something breaks pattern: a volume spike, a whale print, a price run, liquidity leaving a pool, a launch, a graduation, or a wallet on your watchlist trading. Then it follows every call it made and tells you how it turned out.
 
 ```
 🔥 PONS Pons
@@ -21,7 +17,7 @@ Real-time trading alerts for **Robinhood Chain** (chain id 4663), delivered to T
 Scan · DexScreener · Chart
 ```
 
-Everything is on-chain data read live from the public Robinhood Chain RPC. **No API keys to buy, no indexer to run**: one Node process, one SQLite file, one Telegram token. Try it without installing anything: [@hoodcryptochainbot](https://t.me/hoodcryptochainbot) is this exact code running live, with the public feed at [@hoodchains](https://t.me/hoodchains).
+Everything is on-chain data read live from the public Robinhood Chain RPC. **No paid API keys, no indexer to run**: one Node process, one SQLite file, one Telegram bot token from @BotFather. It needs no wallet key or exchange credentials. Try it without installing anything: [@hoodcryptochainbot](https://t.me/hoodcryptochainbot) is this exact code running live, with the public feed at [@hoodchains](https://t.me/hoodchains).
 
 ## Quickstart
 
@@ -111,6 +107,40 @@ robinhood-volume-alerts <command>     (alias: hood-alerts)
 
 `doctor` deserves a special mention: every check in it exists because that exact failure happened to a real deployment, including the subtle one where the bot is a channel admin but "Post Messages" is toggled off. It exits non-zero on failure, so `doctor && start` is a self-verifying deploy.
 
+## FAQ
+
+### What does robinhood-volume-alerts do?
+
+It reads every DEX trade on Robinhood Chain from the public RPC, learns each token's normal per-minute volume, and sends Telegram alerts for volume spikes, whale trades, price moves, rug warnings (pooled liquidity dropping), new launches, graduations and trades by wallets you watch.
+
+### Does it trade, hold funds or need a private key?
+
+No. It is read-only. The only credential is your Telegram bot token (`TELEGRAM_BOT_TOKEN`). With no token it runs console-only, and `robinhood-volume-alerts dry-run` prints alerts from live chain data without Telegram.
+
+### Do I need an API key or my own RPC node?
+
+No. It uses the public Robinhood Chain RPC by default. Set `RPC_URL` to use your own, which must be Robinhood Chain mainnet (4663) and allow `eth_getLogs` without an address filter. `robinhood-volume-alerts doctor` checks this.
+
+### How is a "volume spike" defined?
+
+A token's normal minute is the trimmed mean of its trailing hour (the loudest 20% of minutes dropped, missing minutes counted as zero). Every 15 seconds the last 60 seconds are compared with that baseline. A fresh chat's defaults are a 4x multiple, a $3,000 volume floor and at least 10 swaps, all adjustable per chat in `/alerts`.
+
+### Can I try it without installing?
+
+Yes. [@hoodcryptochainbot](https://t.me/hoodcryptochainbot) runs this code, and [@hoodchains](https://t.me/hoodchains) is the public feed.
+
+### How do I run it myself?
+
+`npm install -g robinhood-volume-alerts`, put `TELEGRAM_BOT_TOKEN` in `.env`, run `robinhood-volume-alerts doctor`, then `robinhood-volume-alerts start`. A Dockerfile is included; see [Self-hosting](docs/self-hosting.md).
+
+### Which Node.js version and database?
+
+Node.js `^22.20.0 || >=24.5.0`. State is a single SQLite file (`DB_PATH`, default `./data/volume-alerts.db`).
+
+### How do I track a wallet or a token?
+
+Send `/watch 0xaddress Label` to the bot. A watched wallet reports every trade it makes, and a watched token bypasses your thresholds. See [Telegram commands](docs/commands.md).
+
 ## Development
 
 ```bash
@@ -144,7 +174,7 @@ Built on [hoodchain](https://www.npmjs.com/package/hoodchain) (verified chain co
 
 ## Scope
 
-Robinhood Chain crypto only: memecoins and tokens trading on the chain's DEXes and launchpads. Nothing here touches brokerage products.
+Robinhood Chain only: tokens trading on the chain's DEXes and launchpads (Uniswap v3 style pools, NOXA, The Odyssey). The bot only reads chain data and sends Telegram messages.
 
 ## License
 

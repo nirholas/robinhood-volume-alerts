@@ -1,6 +1,6 @@
 # Self-hosting
 
-One Node process, one SQLite file. Anything that can run Node 20 and reach the internet can host this bot: a $4 VPS, a Raspberry Pi, a container platform.
+One Node process, one SQLite file. Anything that can run Node 22.20+ (or 24.5+) and reach the internet can host this bot: a $4 VPS, a Raspberry Pi, a container platform.
 
 ## Sizing
 

@@ -4,7 +4,7 @@ From zero to a running bot in about five minutes. If anything fails along the wa
 
 ## What you need
 
-- Node.js 20 or newer
+- Node.js 22.20 or newer in the 22 line, or 24.5 or newer (the `engines` range)
 - A Telegram bot token from [@BotFather](https://t.me/BotFather) (free, takes a minute)
 
 That is the whole list. There are no API keys to buy, no indexer to run, and no database server: the bot reads the public Robinhood Chain RPC directly and stores its state in a single SQLite file.
