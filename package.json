@@ -69,19 +69,19 @@
   },
   "dependencies": {
     "better-sqlite3": "^12.11.0",
-    "grammy": "^1.45.0",
+    "grammy": "^1.48.0",
     "hoodchain": "^0.1.1",
     "hoodkit": "^0.1.1",
     "pino": "^10.3.0",
-    "viem": "2.55.1"
+    "viem": "2.58.10"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^24.0.0",
     "tsx": "^4.20.0",
     "typescript": "^5.9.0",
-    "vite": "^8.3.5",
-    "vitest": "^5.0.5"
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "ws@>=8.0.0 <8.23.0": "^8.23.1",
